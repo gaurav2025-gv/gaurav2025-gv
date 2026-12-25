@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <radialGradient id="glowLeft" cx="20%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="85%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect width="900" height="250" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base & Glows -->
+    <rect width="900" height="250" fill="url(#bgGrad)"/>
+    <rect width="900" height="250" fill="url(#grid)"/>
+    <rect width="900" height="250" fill="url(#glowLeft)"/>
+    <rect width="900" height="250" fill="url(#glowRight)"/>
+
+    <!-- Subtle Animated Orbit Ring on Right -->
+    <g transform="translate(745, 125)">
+      <ellipse cx="0" cy="0" rx="88" ry="34" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2" transform="rotate(-18)">
+        <animateTransform attributeName="transform" type="rotate" from="-18" to="342" dur="28s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="74" ry="26" fill="none" stroke="#a855f7" stroke-opacity="0.22" stroke-width="1.2" transform="rotate(24)">
+        <animateTransform attributeName="transform" type="rotate" from="24" to="-336" dur="22s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Isometric Floating Cube Cluster -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 -5; 0 5; 0 -5" dur="4.5s" repeatCount="indefinite"/>
+
+        <!-- Center Cube -->
+        <g transform="translate(-18, -22)">
+          <polygon points="18,0 36,10 18,20 0,10" fill="#a855f7" fill-opacity="0.9"/>
+          <polygon points="0,10 18,20 18,40 0,30" fill="#7e22ce" fill-opacity="0.9"/>
+          <polygon points="18,20 36,10 36,30 18,40" fill="#581c87" fill-opacity="0.95"/>
+        </g>
+
+        <!-- Left Mini Cube -->
+        <g transform="translate(-52, 8)">
+          <polygon points="12,0 24,7 12,14 0,7" fill="#38bdf8" fill-opacity="0.9"/>
+          <polygon points="0,7 12,14 12,28 0,21" fill="#0284c7" fill-opacity="0.9"/>
+          <polygon points="12,14 24,7 24,21 12,28" fill="#0369a1" fill-opacity="0.95"/>
+        </g>
+
+        <!-- Right Mini Cube -->
+        <g transform="translate(26, 6)">
+          <polygon points="12,0 24,7 12,14 0,7" fill="#10b981" fill-opacity="0.9"/>
+          <polygon points="0,7 12,14 12,28 0,21" fill="#059669" fill-opacity="0.9"/>
+          <polygon points="12,14 24,7 24,21 12,28" fill="#047857" fill-opacity="0.95"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Terminal Prompt Pill -->
+    <g transform="translate(42, 34)">
+      <rect width="232" height="28" rx="14" fill="#0d1117" fill-opacity="0.85" stroke="#30363d" stroke-width="1"/>
+      <circle cx="16" cy="14" r="4" fill="#10b981">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="18.5" fill="#8b949e" font-family="Consolas,Monaco,monospace" font-size="12.5">
+        ~/gaurav2025-gv <tspan fill="#38bdf8">$</tspan> <tspan fill="#e6edf3">whoami</tspan>
+      </text>
+    </g>
+
+    <!-- Main Name & Title -->
+    <text x="42" y="114" fill="url(#titleGrad)" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="42" font-weight="800" letter-spacing="-0.5">
+      Gaurav Verma
+    </text>
+
+    <text x="42" y="148" fill="#c9d1d9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" font-weight="500">
+      Full-Stack Engineer  <tspan fill="#6e7681">•</tspan>  Go &amp; React  <tspan fill="#6e7681">•</tspan>  Multimodal AI &amp; Security
+    </text>
+
+    <!-- Highlight Chips -->
+    <g transform="translate(42, 176)">
+      <rect width="236" height="34" rx="17" fill="#0d1117" fill-opacity="0.85" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="18" cy="17" r="4.5" fill="#a855f7">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="31" y="21.5" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">
+        Full-Stack &amp; AI Builder
+      </text>
+    </g>
+
+    <g transform="translate(292, 176)">
+      <rect width="240" height="34" rx="17" fill="#0d1117" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="18" cy="17" r="4.5" fill="#38bdf8">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="31" y="21.5" fill="#e6edf3" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">
+        Exploring Systems &amp; AI Infra
+      </text>
+    </g>
+  </g>
+
+  <!-- Outer Glowing Border -->
+  <rect x="0.75" y="0.75" width="898.5" height="248.5" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+</svg>
